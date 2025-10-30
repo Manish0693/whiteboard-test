@@ -72,11 +72,11 @@ export default function CanvasEditor({
 
   const saveHistory = useCallback(() => {
     if (!fabricCanvasRef.current) return
-    const newHistory = history.slice(0, historyStep + 1)
+    const newHistory = [...history]
     newHistory.push(fabricCanvasRef.current.toJSON())
     setHistory(newHistory)
     setHistoryStep(newHistory.length - 1)
-  }, [history, historyStep])
+  }, [])
 
   const saveSlide = useCallback(() => {
     if (!fabricCanvasRef.current) return
@@ -247,7 +247,7 @@ export default function CanvasEditor({
     try {
       await exportAsPNG(canvasRef.current, `${contentdoc.name}-slide-${currentSlideIndex + 1}`)
     } catch (error) {
-      console.error("[v0] Export PNG failed:", error)
+      console.error("Export PNG failed:", error)
       alert("Failed to export PNG")
     }
   }, [contentdoc.name, currentSlideIndex])
@@ -283,7 +283,7 @@ export default function CanvasEditor({
 
       await exportAsPDF(contentdoc, canvases)
     } catch (error) {
-      console.error("[v0] Export PDF failed:", error)
+      console.error("Export PDF failed:", error)
       alert("Failed to export PDF")
     }
   }, [contentdoc, slides])
@@ -292,7 +292,7 @@ export default function CanvasEditor({
     try {
       exportAsJSON(contentdoc)
     } catch (error) {
-      console.error("[v0] Export JSON failed:", error)
+      console.error("Export JSON failed:", error)
       alert("Failed to export JSON")
     }
   }, [contentdoc])

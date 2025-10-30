@@ -19,7 +19,7 @@ const supabaseKey =
 
 if (!supabaseUrl || !supabaseKey) {
   console.warn(
-    "[v0] Supabase environment variables not configured. Please ensure NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY are set in your environment.",
+    " Supabase environment variables not configured. Please ensure NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY are set in your environment.",
   )
 }
 
@@ -30,12 +30,12 @@ export async function getDocuments() {
     const { data, error } = await supabase.from("documents").select("*").order("updated_at", { ascending: false })
 
     if (error) {
-      console.error("[v0] Error fetching documents:", error)
+      console.error(" Error fetching documents:", error)
       throw error
     }
     return data || []
   } catch (error) {
-    console.error("[v0] Failed to get documents:", error)
+    console.error(" Failed to get documents:", error)
     throw error
   }
 }
@@ -45,12 +45,12 @@ export async function getDocument(id: string) {
     const { data, error } = await supabase.from("documents").select("*").eq("id", id).single()
 
     if (error) {
-      console.error("[v0] Error fetching document:", error)
+      console.error(" Error fetching document:", error)
       throw error
     }
     return data
   } catch (error) {
-    console.error("[v0] Failed to get document:", error)
+    console.error(" Failed to get document:", error)
     throw error
   }
 }
@@ -70,12 +70,12 @@ export async function createDocument(name: string, orientation: "portrait" | "la
       .single()
 
     if (error) {
-      console.error("[v0] Error creating document:", error)
+      console.error(" Error creating document:", error)
       throw error
     }
     return data
   } catch (error) {
-    console.error("[v0] Failed to create document:", error)
+    console.error(" Failed to create document:", error)
     throw error
   }
 }
@@ -85,12 +85,12 @@ export async function updateDocument(id: string, updates: any) {
     const { data, error } = await supabase.from("documents").update(updates).eq("id", id).select().single()
 
     if (error) {
-      console.error("[v0] Error updating document:", error)
+      console.error(" Error updating document:", error)
       throw error
     }
     return data
   } catch (error) {
-    console.error("[v0] Failed to update document:", error)
+    console.error(" Failed to update document:", error)
     throw error
   }
 }
@@ -100,11 +100,11 @@ export async function deleteDocument(id: string) {
     const { error } = await supabase.from("documents").delete().eq("id", id)
 
     if (error) {
-      console.error("[v0] Error deleting document:", error)
+      console.error(" Error deleting document:", error)
       throw error
     }
   } catch (error) {
-    console.error("[v0] Failed to delete document:", error)
+    console.error(" Failed to delete document:", error)
     throw error
   }
 }
